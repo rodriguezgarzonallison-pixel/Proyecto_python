@@ -1,0 +1,55 @@
+# Estudiante: Allison Aineth Rodriguez Garzón
+# Grupo: 213022
+# PROBLEMA 5: Cálculo de horas trabajadas
+# Ingenieria en Inteligencia Artificial y Ciencia de Datos
+# Codigo Fuente: Autoría propia
+
+# Matriz con los recursos y las horas trabajadas
+# Formato: [Nombre, Lunes, Martes, Miercoles, Jueves, Viernes]
+
+recursos = [
+    ["Ana", 8, 8, 8, 8, 8],
+    ["Carlos", 9, 9, 9, 9, 9],
+    ["Laura", 7, 8, 8, 7, 8],
+    ["Andres", 10, 9, 8, 9, 8]
+]
+
+# Funcion para calcular las horas y clasificar la jornada
+def calcular_jornada(recurso):
+
+    total_horas = 0
+
+    # Verificar que no existan horas negativas
+    for i in range(1, 6):
+        if recurso[i] < 0:
+            return None, "Datos invalidos: existen horas negativas"
+
+    # Sumar las horas trabajadas durante los cinco dias
+    for i in range(1, 6):
+        total_horas = total_horas + recurso[i]
+
+    # Determinar la clasificacion de la jornada
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estandar"
+
+    return total_horas, clasificacion
+
+# Mostrar el informe de resultados
+print("INFORME DE HORAS TRABAJADAS")
+print("----------------------------------------")
+
+for recurso in recursos:
+
+    total, jornada = calcular_jornada(recurso)
+
+    print("Recurso:", recurso[0])
+
+    if total is None:
+        print(jornada)
+    else:
+        print("Total de horas:", total)
+        print("Clasificacion:", jornada)
+
+    print("----------------------------------------")
